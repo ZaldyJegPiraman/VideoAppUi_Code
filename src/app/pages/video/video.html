@@ -1,0 +1,15 @@
+<div class="video-container" *ngIf="!isLoading && video; else loading">
+  <h2>{{ video.title }}</h2>
+  <p>{{ video.description }}</p>
+  <p><strong>Category:</strong> {{ video.category }}</p>
+
+  <video width="640" controls autoplay>
+    <source [src]="video.videoUrl" type="video/mp4" />
+    Your browser does not support HTML video.
+  </video>
+</div>
+
+<ng-template #loading>
+  <p *ngIf="!errorMessage">⏳ Loading video...</p>
+  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+</ng-template>
